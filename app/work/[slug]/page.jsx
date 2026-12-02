@@ -49,7 +49,31 @@ export default async function ProjectDetailPage({ params }) {
 
       <Reveal style={{ display: "contents" }}>
 
-        {heroUrl && (
+        {project.launch_video?.src ? (
+          <figure className={styles.film} data-reveal="wipe">
+            <span className="label">{project.launch_video.label || "LAUNCH FILM"}</span>
+            <div className={styles.hero}>
+              <video
+                className={styles.heroImg}
+                src={project.launch_video.src}
+                poster={project.launch_video.poster || undefined}
+                controls
+                playsInline
+                preload="none"
+              >
+                {project.launch_video.captions && (
+                  <track
+                    kind="captions"
+                    src={project.launch_video.captions}
+                    srcLang="en"
+                    label="English"
+                    default
+                  />
+                )}
+              </video>
+            </div>
+          </figure>
+        ) : heroUrl && (
           <div className={styles.hero} data-reveal="wipe">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote Supabase Storage URL */}
             <img src={heroUrl} alt="" className={styles.heroImg} />
@@ -132,6 +156,10 @@ export default async function ProjectDetailPage({ params }) {
               </div>
             ))}
           </div>
+        )}
+
+        {project.note && (
+          <p className={`label ${styles.note}`} data-reveal>{project.note}</p>
         )}
 
         <div className={styles.links} data-reveal>

@@ -25,6 +25,12 @@ export default function WorkCard({ project }) {
 
         {project.short_bio && <p className={styles.bio}>{project.short_bio}</p>}
 
+        {(project.launch_video?.src || project.note) && (
+          <p className="label">
+            {[project.launch_video?.src && "▶ LAUNCH FILM", project.note].filter(Boolean).join(" · ")}
+          </p>
+        )}
+
         <div className={styles.actions}>
           {primaryReport?.file_url && (
             <a
